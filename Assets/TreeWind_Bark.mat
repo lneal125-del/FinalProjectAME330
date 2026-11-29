@@ -107,7 +107,7 @@ Material:
     - _StencilWriteMaskMV: 41
     - _SupportDecals: 1
     - _SurfaceType: 0
-    - _SwayAmount: 0.3
+    - _SwayAmount: 4
     - _TransmissionEnable: 1
     - _TransparentBackfaceEnable: 0
     - _TransparentCullMode: 2
@@ -118,7 +118,7 @@ Material:
     - _TransparentZWrite: 0
     - _TreeHeight: 29
     - _UseShadowThreshold: 0
-    - _WindSpeed: 1.5
+    - _WindSpeed: 3
     - _ZTestDepthEqualForOpaque: 3
     - _ZTestGBuffer: 3
     - _ZTestTransparent: 4
