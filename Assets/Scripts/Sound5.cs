@@ -7,14 +7,24 @@ public class Sound5 : MonoBehaviour
     public AudioSource audioSource;       // your shared AudioSource
 
     [Header("Trigger")]
-    public int threshold = 100;           // pie2Val rising above this plays the clip
-    public int rearmThreshold = 50;       // must fall below this before it can play again
+    public int threshold = 100;           // value must exceed this to start tracking a spike
+    public int rearmThreshold = 50;       // must fall below this before another can play
+    public int dropMargin = 15;           // how far below the peak counts as "falling"
+    public float maxTrackTime = 0.15f;    // play anyway if the value never falls (held reading)
 
     [Header("Sound")]
     public AudioClip clip;                // the sound to play
-    [Range(0f, 1f)] public float clipVolume = 1f;
+    [Range(0f, 1f)] public float maxVolume = 1f;   // volume at a reading of 1023
+    public float curve = 1f;              // 1 = linear, below 1 boosts soft plucks, above 1 quietens them
 
-    private bool armed = true;
+    [Header("Debug (read only)")]
+    public int lastPeak;
+    public float lastVolume;
+
+    private enum State { Idle, Tracking, WaitingRearm }
+    private State state = State.Idle;
+    private int peak;
+    private float trackTimer;
 
     void Start()
     {
@@ -41,14 +51,39 @@ public class Sound5 : MonoBehaviour
     {
         int v = arduino.pie5Val;
 
-        if (armed && v > threshold)
+        switch (state)
         {
-            audioSource.PlayOneShot(clip, clipVolume);
-            armed = false;
+            case State.Idle:
+                if (v > threshold)
+                {
+                    peak = v;
+                    trackTimer = 0f;
+                    state = State.Tracking;
+                }
+                break;
+
+            case State.Tracking:
+                trackTimer += Time.deltaTime;
+                if (v > peak) peak = v;                          // still rising
+
+                if (v < peak - dropMargin || trackTimer >= maxTrackTime)
+                {
+                    Play(peak);                                  // spike peaked: play the clip
+                    state = (v < rearmThreshold) ? State.Idle : State.WaitingRearm;
+                }
+                break;
+
+            case State.WaitingRearm:
+                if (v < rearmThreshold) state = State.Idle;
+                break;
         }
-        else if (!armed && v < rearmThreshold)
-        {
-            armed = true;
-        }
+    }
+
+    void Play(int peakValue)
+    {
+        lastPeak = peakValue;
+        float strength = Mathf.Pow(Mathf.Clamp01(peakValue / 1023f), Mathf.Max(0.01f, curve));
+        lastVolume = strength * maxVolume;
+        audioSource.PlayOneShot(clip, lastVolume);
     }
 }
