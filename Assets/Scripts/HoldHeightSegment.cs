@@ -27,6 +27,10 @@ public class HoldHeightSegment : MonoBehaviour
     void LateUpdate()
     {
         int idx = (int)indexField.GetValue(follower);
+        if (follower.waypoints != null && idx < follower.waypoints.Length)
+        {
+            Debug.Log("Current target: " + follower.waypoints[idx].name);
+        }
 
         bool heading = follower.waypoints != null && idx >= 0 && idx < follower.waypoints.Length
                        && follower.waypoints[idx] != null
@@ -45,5 +49,6 @@ public class HoldHeightSegment : MonoBehaviour
         Vector3 p = t.position;
         p.y = lockedY;
         t.position = p;
+        Debug.Log("Heading to: " + follower.waypoints[idx].name + ", locked at " + lockedY);
     }
 }

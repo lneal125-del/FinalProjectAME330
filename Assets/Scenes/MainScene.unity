@@ -343,7 +343,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.37205762, z: -0, w: 0.92820966}
   m_LocalPosition: {x: 461.3, y: 9, z: 513.2}
-  m_LocalScale: {x: 397.2523, y: 1, z: 20}
+  m_LocalScale: {x: 397.25226, y: 1, z: 20}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -3096,6 +3096,135 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1627074995
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1627074996}
+  - component: {fileID: 1627074997}
+  m_Layer: 0
+  m_Name: riversound
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1627074996
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1627074995}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 373.1, y: 15.5, z: 597.9}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &1627074997
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1627074995}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 0f7ae0ae599564bfe872269d7831753a, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 2
+  MaxDistance: 200
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1641214771
 GameObject:
   m_ObjectHideFlags: 0
@@ -3573,8 +3702,13 @@ MonoBehaviour:
   audioSource: {fileID: 1641214773}
   threshold: 100
   rearmThreshold: 50
+  dropMargin: 15
+  maxTrackTime: 0.15
   clip: {fileID: 8300000, guid: 713977bf1e6af42dcaaacd5df384f3b6, type: 3}
-  clipVolume: 1
+  maxVolume: 1
+  curve: 1
+  lastPeak: 0
+  lastVolume: 0
 --- !u!114 &2128386447
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3591,8 +3725,13 @@ MonoBehaviour:
   audioSource: {fileID: 1641214773}
   threshold: 100
   rearmThreshold: 50
+  dropMargin: 15
+  maxTrackTime: 0.15
   clip: {fileID: 8300000, guid: 13b38819c42754960a4e36e38f0bf685, type: 3}
-  clipVolume: 1
+  maxVolume: 1
+  curve: 1
+  lastPeak: 0
+  lastVolume: 0
 --- !u!114 &2128386448
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3609,8 +3748,13 @@ MonoBehaviour:
   audioSource: {fileID: 1641214773}
   threshold: 100
   rearmThreshold: 50
+  dropMargin: 15
+  maxTrackTime: 0.15
   clip: {fileID: 8300000, guid: 913d1c69ddbdb4df0bc560142fa4a562, type: 3}
-  clipVolume: 1
+  maxVolume: 1
+  curve: 1
+  lastPeak: 0
+  lastVolume: 0
 --- !u!114 &2128386449
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3627,8 +3771,13 @@ MonoBehaviour:
   audioSource: {fileID: 1641214773}
   threshold: 100
   rearmThreshold: 50
+  dropMargin: 15
+  maxTrackTime: 0.15
   clip: {fileID: 8300000, guid: 8a556a58c741d41e68f4ec262cf015c1, type: 3}
-  clipVolume: 1
+  maxVolume: 1
+  curve: 1
+  lastPeak: 0
+  lastVolume: 0
 --- !u!114 &2128386450
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3645,8 +3794,13 @@ MonoBehaviour:
   audioSource: {fileID: 1641214773}
   threshold: 100
   rearmThreshold: 50
+  dropMargin: 15
+  maxTrackTime: 0.15
   clip: {fileID: 8300000, guid: 6da837098e37d45a3a644c3658d8efb0, type: 3}
-  clipVolume: 1
+  maxVolume: 1
+  curve: 1
+  lastPeak: 0
+  lastVolume: 0
 --- !u!114 &2128386451
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3663,8 +3817,13 @@ MonoBehaviour:
   audioSource: {fileID: 1641214773}
   threshold: 100
   rearmThreshold: 50
+  dropMargin: 15
+  maxTrackTime: 0.15
   clip: {fileID: 8300000, guid: cd39c1e54b0d34772a22ab8e3f4ceae8, type: 3}
-  clipVolume: 1
+  maxVolume: 1
+  curve: 1
+  lastPeak: 0
+  lastVolume: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -3682,13 +3841,14 @@ SceneRoots:
   - {fileID: 1473555589}
   - {fileID: 1341982561}
   - {fileID: 941562340}
+  - {fileID: 62128124}
   - {fileID: 1438507858}
   - {fileID: 779736377}
   - {fileID: 471661117}
-  - {fileID: 62128124}
   - {fileID: 505515165}
   - {fileID: 1744349747}
   - {fileID: 180993477}
+  - {fileID: 1627074996}
   - {fileID: 1782921053}
   - {fileID: 1856412360}
   - {fileID: 1211000506}
