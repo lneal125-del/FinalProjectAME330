@@ -5,7 +5,7 @@ using UnityEngine.Rendering.HighDefinition;
 public class SensorLight : MonoBehaviour
 {
     public GetArduinoData arduino;            // leave empty to auto-find
-    public int threshold = 300;
+    public int threshold = 50;
     public float onIntensity = 20000000f;
     public UnityEngine.Rendering.LightUnit unit = UnityEngine.Rendering.LightUnit.Lumen;  // match the unit you use in the Inspector
     public float holdTime = 3f;               // stays on this long after dropping below threshold

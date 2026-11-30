@@ -15,7 +15,7 @@ public class RockRise : MonoBehaviour
 
     void LateUpdate()
     {
-        if (arduino.pie7Val > 200 && timer < 0f)
+        if (arduino.pie7Val > 75 && timer < 0f)
             timer = 0f;
 
         if (timer >= 0f)

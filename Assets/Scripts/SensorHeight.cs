@@ -35,7 +35,7 @@ public class SensorHeight : MonoBehaviour
 
     void Update()
     {
-        float t = Mathf.Clamp01(arduino.pie3Val / 1023f);
+        float t = Mathf.Clamp01(arduino.pie3Val / 200f);
         float target = Mathf.Lerp(minHeight, maxHeight, t);
 
         currentHeight = smoothTime <= 0f

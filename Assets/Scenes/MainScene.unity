@@ -119,6 +119,11 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!4 &44812190 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7223576992439528571, guid: f611d77947a7ec74692548d60ef94887, type: 3}
+  m_PrefabInstance: {fileID: 180993477}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &49256695
 GameObject:
   m_ObjectHideFlags: 0
@@ -617,8 +622,8 @@ MonoBehaviour:
   follower: {fileID: 1473555590}
   audioSource: {fileID: 1641214773}
   defaultWait: 2
-  skipThreshold: 100
-  rearmThreshold: 50
+  skipThreshold: 50
+  rearmThreshold: 20
   skipClip: {fileID: 8300000, guid: a8f1607e936ac446db5f7c4095630767, type: 3}
   clipVolume: 1
   playOnlyWhileWaiting: 0
@@ -767,7 +772,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 1123686079}
     m_Modifications:
     - target: {fileID: 5936893128028724840, guid: f611d77947a7ec74692548d60ef94887, type: 3}
       propertyPath: m_Name
@@ -787,15 +792,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7223576992439528571, guid: f611d77947a7ec74692548d60ef94887, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 554.51
+      value: 69.31
       objectReference: {fileID: 0}
     - target: {fileID: 7223576992439528571, guid: f611d77947a7ec74692548d60ef94887, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.19
+      value: -6.71664
       objectReference: {fileID: 0}
     - target: {fileID: 7223576992439528571, guid: f611d77947a7ec74692548d60ef94887, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 424.69
+      value: -143.31
       objectReference: {fileID: 0}
     - target: {fileID: 7223576992439528571, guid: f611d77947a7ec74692548d60ef94887, type: 3}
       propertyPath: m_LocalRotation.w
@@ -803,15 +808,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7223576992439528571, guid: f611d77947a7ec74692548d60ef94887, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 7223576992439528571, guid: f611d77947a7ec74692548d60ef94887, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 7223576992439528571, guid: f611d77947a7ec74692548d60ef94887, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 7223576992439528571, guid: f611d77947a7ec74692548d60ef94887, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -1898,8 +1903,8 @@ MonoBehaviour:
   arduino: {fileID: 941562339}
   noteClip: {fileID: 8300000, guid: 779a96709a89c46bca22dbc7a9dea6ec, type: 3}
   noteSource: {fileID: 0}
-  threshold: 100
-  rearmThreshold: 50
+  threshold: 50
+  rearmThreshold: 20
   fadeOutTime: 0.5
   fadeInTime: 1
   extraHold: 0
@@ -2515,7 +2520,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f600719a98e84476a2f4323d0733b15, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GetArduinoData
-  portName: /dev/cu.usbmodem101
+  portName: /dev/cu.usbmodem2101
   baudRate: 115200
   pie1Val: 0
   pie2Val: 0
@@ -2888,7 +2893,8 @@ Transform:
   m_LocalPosition: {x: 485.2, y: 9.90664, z: 568}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 44812190}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1211000505
@@ -3227,7 +3233,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SensorLight
   arduino: {fileID: 941562339}
-  threshold: 100
+  threshold: 50
   onIntensity: 20000000
   unit: 0
   holdTime: 3
@@ -4811,8 +4817,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Sound2
   arduino: {fileID: 941562339}
   audioSource: {fileID: 1641214773}
-  threshold: 100
-  rearmThreshold: 50
+  threshold: 40
+  rearmThreshold: 20
   dropMargin: 15
   maxTrackTime: 0.15
   clip: {fileID: 8300000, guid: 713977bf1e6af42dcaaacd5df384f3b6, type: 3}
@@ -4834,8 +4840,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Sound3
   arduino: {fileID: 941562339}
   audioSource: {fileID: 1641214773}
-  threshold: 100
-  rearmThreshold: 50
+  threshold: 40
+  rearmThreshold: 20
   dropMargin: 15
   maxTrackTime: 0.15
   clip: {fileID: 8300000, guid: 13b38819c42754960a4e36e38f0bf685, type: 3}
@@ -4857,8 +4863,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Sound4
   arduino: {fileID: 941562339}
   audioSource: {fileID: 1641214773}
-  threshold: 100
-  rearmThreshold: 50
+  threshold: 40
+  rearmThreshold: 20
   dropMargin: 15
   maxTrackTime: 0.15
   clip: {fileID: 8300000, guid: 913d1c69ddbdb4df0bc560142fa4a562, type: 3}
@@ -4880,8 +4886,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Sound7
   arduino: {fileID: 941562339}
   audioSource: {fileID: 1641214773}
-  threshold: 100
-  rearmThreshold: 50
+  threshold: 40
+  rearmThreshold: 20
   dropMargin: 15
   maxTrackTime: 0.15
   clip: {fileID: 8300000, guid: 8a556a58c741d41e68f4ec262cf015c1, type: 3}
@@ -4903,8 +4909,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Sound6
   arduino: {fileID: 941562339}
   audioSource: {fileID: 1641214773}
-  threshold: 100
-  rearmThreshold: 50
+  threshold: 40
+  rearmThreshold: 20
   dropMargin: 15
   maxTrackTime: 0.15
   clip: {fileID: 8300000, guid: 6da837098e37d45a3a644c3658d8efb0, type: 3}
@@ -4926,8 +4932,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Sound5
   arduino: {fileID: 941562339}
   audioSource: {fileID: 1641214773}
-  threshold: 100
-  rearmThreshold: 50
+  threshold: 40
+  rearmThreshold: 20
   dropMargin: 15
   maxTrackTime: 0.15
   clip: {fileID: 8300000, guid: cd39c1e54b0d34772a22ab8e3f4ceae8, type: 3}
@@ -4958,7 +4964,6 @@ SceneRoots:
   - {fileID: 471661117}
   - {fileID: 505515165}
   - {fileID: 1744349747}
-  - {fileID: 180993477}
   - {fileID: 1123686079}
   - {fileID: 1004178996}
   - {fileID: 1627074996}

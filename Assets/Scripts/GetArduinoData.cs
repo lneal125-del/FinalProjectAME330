@@ -52,7 +52,7 @@ public class GetArduinoData : MonoBehaviour
                 //split data at ,
 
                 if (values.Length >= 8)
-                //make sure three values
+                //make sure eight values
                 {
                     pie1Val = int.Parse(values[0]);
                     pie2Val = int.Parse(values[1]);

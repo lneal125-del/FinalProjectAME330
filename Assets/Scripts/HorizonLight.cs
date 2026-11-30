@@ -52,7 +52,7 @@ public class HorizonLight : MonoBehaviour
 
     void Update()
     {
-        float t = Mathf.Clamp01(arduino.pie2Val / 1023f);
+        float t = Mathf.Clamp01(arduino.pie2Val / 150f);
         float target = Mathf.Lerp(minIntensity, maxIntensity, t);
 
         currentIntensity = smoothTime <= 0f

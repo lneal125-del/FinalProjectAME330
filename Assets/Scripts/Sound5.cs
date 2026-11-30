@@ -7,8 +7,8 @@ public class Sound5 : MonoBehaviour
     public AudioSource audioSource;       // your shared AudioSource
 
     [Header("Trigger")]
-    public int threshold = 100;           // value must exceed this to start tracking a spike
-    public int rearmThreshold = 50;       // must fall below this before another can play
+    public int threshold = 50;           // value must exceed this to start tracking a spike
+    public int rearmThreshold = 20;       // must fall below this before another can play
     public int dropMargin = 15;           // how far below the peak counts as "falling"
     public float maxTrackTime = 0.15f;    // play anyway if the value never falls (held reading)
 
@@ -82,7 +82,7 @@ public class Sound5 : MonoBehaviour
     void Play(int peakValue)
     {
         lastPeak = peakValue;
-        float strength = Mathf.Pow(Mathf.Clamp01(peakValue / 1023f), Mathf.Max(0.01f, curve));
+        float strength = Mathf.Pow(Mathf.Clamp01(peakValue / 200f), Mathf.Max(0.01f, curve));
         lastVolume = strength * maxVolume;
         audioSource.PlayOneShot(clip, lastVolume);
     }

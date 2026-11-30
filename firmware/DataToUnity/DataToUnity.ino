@@ -62,17 +62,20 @@ void sendSensorDataToUnity(){
     Serial.print(',');
     Serial.print(pie2Val);
     Serial.print(',');
-    Serial.println(pie3Val);
+    Serial.print(pie3Val);
     Serial.print(',');
-    Serial.println(pie4Val);
+    Serial.print(pie4Val);
     Serial.print(',');
-    Serial.println(pie5Val);
+    Serial.print(pie5Val);
     Serial.print(',');
-    Serial.println(pie6Val);
+    Serial.print(pie6Val);
     Serial.print(',');
-    Serial.println(pie7Val);
+    Serial.print(pie7Val);
     Serial.print(',');
-    Serial.println(pie8Val);
+    Serial.print(pie8Val);
+    Serial.println(" ");
+    
   }
+  delay(10);
  
 }

@@ -8,15 +8,15 @@ public class SpeedBoost : MonoBehaviour
     public PathFollower follower;         // drag your player here, or leave empty to auto-find
 
     [Header("Speed")]
-    public float baseSpeed = 4f;
-    public float maxSpeed = 20f;
-    public float boostPerFullPluck = 5f;  // a 1023 pluck adds this much
+    public float baseSpeed = 8f;
+    public float maxSpeed = 40f;
+    public float boostPerFullPluck = 6f;  // a 1023 pluck adds this much
     public float decayTime = 5f;          // seconds for a full boost to drain to 0
 
     [Header("Pluck detection")]
     public int triggerThreshold = 40;     // value must exceed this to start tracking a spike
     public int rearmThreshold = 20;       // value must fall below this before another pluck counts
-    public int dropMargin = 15;           // how far below the peak counts as "falling"
+    public int dropMargin = 10;           // how far below the peak counts as "falling"
 
     [Header("Debug (read only)")]
     public float boost;
@@ -89,7 +89,7 @@ public class SpeedBoost : MonoBehaviour
     void AddPluck(int peakValue)
     {
         lastPluckPeak = peakValue;
-        float add = Mathf.Clamp01(peakValue / 1023f) * boostPerFullPluck;
+        float add = Mathf.Clamp01(peakValue / 100f) * boostPerFullPluck;
         boost = Mathf.Min(boost + add, maxSpeed - baseSpeed);
     }
 

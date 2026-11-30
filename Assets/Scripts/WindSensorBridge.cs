@@ -19,6 +19,7 @@ public class WindSensorBridge : MonoBehaviour
 
     void Update()
     {
-        windSpring.input = Mathf.Clamp01(arduino.pie5Val / 1023f);
+        windSpring.input = Mathf.Clamp01(arduino.pie5Val / 100f);
+        //scaled to 1023 but changing to 100 for our input values
     }
 }
