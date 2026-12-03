@@ -119,11 +119,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!4 &44812190 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 7223576992439528571, guid: f611d77947a7ec74692548d60ef94887, type: 3}
-  m_PrefabInstance: {fileID: 180993477}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &49256695
 GameObject:
   m_ObjectHideFlags: 0
@@ -586,8 +581,13 @@ MonoBehaviour:
   follower: {fileID: 0}
   minHeight: 0.5
   maxHeight: 7
-  smoothTime: 0
+  fullScaleValue: 200
+  riseSmoothTime: 1
+  fallSmoothTime: 1
+  holdAtPeak: 0
+  arriveTolerance: 0.05
   currentHeight: 0
+  peakTarget: 0
 --- !u!114 &125312986
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -604,7 +604,8 @@ MonoBehaviour:
   Horizon: {fileID: 471661116}
   minIntensity: 0
   maxIntensity: 30000
-  smoothTime: 0
+  fullScaleValue: 150
+  decayTime: 1
   currentIntensity: 0
 --- !u!114 &125312987
 MonoBehaviour:
@@ -621,11 +622,10 @@ MonoBehaviour:
   arduino: {fileID: 941562339}
   follower: {fileID: 1473555590}
   audioSource: {fileID: 1641214773}
-  defaultWait: 2
-  skipThreshold: 50
-  rearmThreshold: 20
+  defaultWait: 1
+  rearmDelay: 0.08
   skipClip: {fileID: 8300000, guid: a8f1607e936ac446db5f7c4095630767, type: 3}
-  clipVolume: 1
+  clipVolume: 0.8
   playOnlyWhileWaiting: 0
 --- !u!114 &125312988
 MonoBehaviour:
@@ -772,7 +772,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1123686079}
+    m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 5936893128028724840, guid: f611d77947a7ec74692548d60ef94887, type: 3}
       propertyPath: m_Name
@@ -792,15 +792,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7223576992439528571, guid: f611d77947a7ec74692548d60ef94887, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 69.31
+      value: 554.51
       objectReference: {fileID: 0}
     - target: {fileID: 7223576992439528571, guid: f611d77947a7ec74692548d60ef94887, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -6.71664
+      value: 3.19
       objectReference: {fileID: 0}
     - target: {fileID: 7223576992439528571, guid: f611d77947a7ec74692548d60ef94887, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -143.31
+      value: 424.69
       objectReference: {fileID: 0}
     - target: {fileID: 7223576992439528571, guid: f611d77947a7ec74692548d60ef94887, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1903,12 +1903,11 @@ MonoBehaviour:
   arduino: {fileID: 941562339}
   noteClip: {fileID: 8300000, guid: 779a96709a89c46bca22dbc7a9dea6ec, type: 3}
   noteSource: {fileID: 0}
-  threshold: 50
-  rearmThreshold: 20
+  rearmDelay: 0.08
   fadeOutTime: 0.25
   fadeInTime: 1
   extraHold: 1
-  noteVolume: 1
+  noteVolume: 0.8
 --- !u!1 &812614014
 GameObject:
   m_ObjectHideFlags: 0
@@ -2520,7 +2519,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f600719a98e84476a2f4323d0733b15, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GetArduinoData
-  portName: /dev/cu.usbmodem2101
+  portName: /dev/cu.usbmodem1101
   baudRate: 115200
   pie1Val: 0
   pie2Val: 0
@@ -2893,8 +2892,7 @@ Transform:
   m_LocalPosition: {x: 485.2, y: 9.90664, z: 568}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 44812190}
+  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1211000505
@@ -3589,8 +3587,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GlobalWindSpring
   input: 1
-  stiffness: 20
-  damping: 4
+  stiffness: 3
+  damping: 1
+  holdTime: 1
+  fadeTime: 1
 --- !u!4 &1438507858
 Transform:
   m_ObjectHideFlags: 0
@@ -4964,6 +4964,7 @@ SceneRoots:
   - {fileID: 471661117}
   - {fileID: 505515165}
   - {fileID: 1744349747}
+  - {fileID: 180993477}
   - {fileID: 1123686079}
   - {fileID: 1004178996}
   - {fileID: 1627074996}

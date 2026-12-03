@@ -9,8 +9,7 @@ public class SensorNoteMute : MonoBehaviour
     public AudioSource noteSource;        // optional: leave empty and one is created for you
 
     [Header("Trigger")]
-    public int threshold = 100;           // pie8Val rising above this triggers
-    public int rearmThreshold = 50;       // must fall below this before it can trigger again
+    public float rearmDelay = 0.08f;      // signal must stay at 0 this long before another note can play
 
     [Header("Mute")]
     public float fadeOutTime = 0.1f;      // how fast other sound ducks to silence
@@ -20,6 +19,7 @@ public class SensorNoteMute : MonoBehaviour
 
     private readonly Dictionary<AudioSource, float> originals = new Dictionary<AudioSource, float>();
     private bool armed = true;
+    private float zeroTimer;              // how long the signal has been 0
     private bool muted;
     private float holdTimer;
     private float duck = 1f;              // 1 = normal volume, 0 = silent
@@ -47,34 +47,25 @@ public class SensorNoteMute : MonoBehaviour
 
     void Update()
     {
-        int v = arduino.pie8Val;
+        bool pressed = arduino.pie8Val == 1;
 
-        if (armed && v > threshold)
+        if (pressed)
         {
-            Trigger();
-            armed = false;
-        }
-        else if (!armed && v < rearmThreshold)
-        {
-            armed = true;
-        }
-
-        if (!muted) return;
-
-        if (holdTimer > 0f)
-        {
-            holdTimer -= Time.deltaTime;
-            duck = Mathf.MoveTowards(duck, 0f, Time.deltaTime / Mathf.Max(0.001f, fadeOutTime));
+            zeroTimer = 0f;
+            if (armed)
+            {
+                armed = false;
+                Trigger();
+            }
         }
         else
         {
-            duck = Mathf.MoveTowards(duck, 1f, Time.deltaTime / Mathf.Max(0.001f, fadeInTime));
-            if (duck >= 1f) muted = false;
+            zeroTimer += Time.deltaTime;
+            if (!armed && zeroTimer >= rearmDelay)
+                armed = true;
         }
 
-        ApplyDuck();
-
-        if (!muted) originals.Clear();
+        UpdateMute();
     }
 
     void Trigger()
@@ -98,11 +89,26 @@ public class SensorNoteMute : MonoBehaviour
         holdTimer = noteClip.length / Mathf.Max(0.01f, Mathf.Abs(noteSource.pitch)) + extraHold;
     }
 
-    void ApplyDuck()
+    void UpdateMute()
     {
+        if (!muted) return;
+
+        if (holdTimer > 0f)
+        {
+            holdTimer -= Time.deltaTime;
+            duck = Mathf.MoveTowards(duck, 0f, Time.deltaTime / Mathf.Max(0.001f, fadeOutTime));
+        }
+        else
+        {
+            duck = Mathf.MoveTowards(duck, 1f, Time.deltaTime / Mathf.Max(0.001f, fadeInTime));
+            if (duck >= 1f) muted = false;
+        }
+
         foreach (var pair in originals)
         {
             if (pair.Key != null) pair.Key.volume = pair.Value * duck;
         }
+
+        if (!muted) originals.Clear();
     }
 }

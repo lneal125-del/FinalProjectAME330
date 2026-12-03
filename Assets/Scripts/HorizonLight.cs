@@ -5,18 +5,20 @@ public class HorizonLight : MonoBehaviour
 {
     [Header("References")]
     public GetArduinoData arduino;        // leave empty to auto-find
-    public Light Horizon;                     // drag directional light here
+    public Light Horizon;                 // drag directional light here
 
     [Header("Intensity (Lux)")]
-    public float minIntensity = 0f;       // at pie2Val = 0
-    public float maxIntensity = 30000f;   // at pie2Val = 1023
-    public float smoothTime = 0f;         // 0 = exact direct mapping, 0.05 to 0.15 = softens sensor jitter
+    public float minIntensity = 0f;       // resting level
+    public float maxIntensity = 30000f;   // level at pie2Val = fullScaleValue
+    public int fullScaleValue = 150;      // sensor reading that counts as full intensity (was hard-coded 150)
+
+    [Header("Decay")]
+    public float decayTime = 1f;          // seconds for a full-strength spike to fade back to min
 
     [Header("Debug (read only)")]
     public float currentIntensity;
 
     private HDAdditionalLightData hd;
-    private float velocity;
 
     void Start()
     {
@@ -52,12 +54,16 @@ public class HorizonLight : MonoBehaviour
 
     void Update()
     {
-        float t = Mathf.Clamp01(arduino.pie2Val / 150f);
+        float t = Mathf.Clamp01(arduino.pie2Val / (float)fullScaleValue);
         float target = Mathf.Lerp(minIntensity, maxIntensity, t);
 
-        currentIntensity = smoothTime <= 0f
-            ? target
-            : Mathf.SmoothDamp(currentIntensity, target, ref velocity, smoothTime);
+        // Jump up with the spike
+        if (target > currentIntensity)
+            currentIntensity = target;
+
+        // Always decay toward the resting level (linear, full range drains in decayTime)
+        float decayRate = (maxIntensity - minIntensity) / Mathf.Max(0.01f, decayTime);
+        currentIntensity = Mathf.Max(minIntensity, currentIntensity - decayRate * Time.deltaTime);
 
         hd.SetIntensity(currentIntensity, UnityEngine.Rendering.LightUnit.Lux);
     }

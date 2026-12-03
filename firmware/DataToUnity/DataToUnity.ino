@@ -1,13 +1,13 @@
 #include <elapsedMillis.h>
 //test code to send data
-const int pie1Pin = A0;
-const int pie2Pin = A1;
-const int pie3Pin = A2;
-const int pie4Pin = A3;
-const int pie5Pin = A4;
-const int pie6Pin = A5;
-const int pie7Pin = A6;
-const int pie8Pin = A7;
+const int pie1Pin = 12;
+const int pie2Pin = A0;
+const int pie3Pin = A1;
+const int pie4Pin = A2;
+const int pie5Pin = A3;
+const int pie6Pin = A6;
+const int pie7Pin = A7;
+const int pie8Pin = 11;
 
 int pie1Val = 0;
 int pie2Val = 0;
@@ -44,14 +44,14 @@ void loop() {
 }
 
 void readSensors(){
-  pie1Val = analogRead(pie1Pin);
+  pie1Val = digitalRead(pie1Pin);
   pie2Val = analogRead(pie2Pin);
   pie3Val = analogRead(pie3Pin);
   pie4Val = analogRead(pie4Pin);
   pie5Val = analogRead(pie5Pin);
   pie6Val = analogRead(pie6Pin);
   pie7Val = analogRead(pie7Pin);
-  pie8Val = analogRead(pie8Pin);
+  pie8Val = digitalRead(pie8Pin);
 }
 
 void sendSensorDataToUnity(){
@@ -76,6 +76,6 @@ void sendSensorDataToUnity(){
     Serial.println(" ");
     
   }
-  delay(10);
+  
  
 }
